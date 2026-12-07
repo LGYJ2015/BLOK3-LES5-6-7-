@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Rekenkracht 6e leerjaar</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --primary-sky: #6C9BCF;
+      --primary-sky-dark: #4F7FB5;
+      --primary-sky-soft: #EBF3FA;
+      --accent-apricot: #FF9F68;
+      --accent-apricot-soft: #FFF1E8;
+      --sec-lavender: #B4A7D6;
+      --sec-lavender-soft: #F3F0FA;
+      --sec-sage: #88C9A1;
+      --sec-sage-soft: #EAF6EF;
+      --text-slate: #2D3748;
+      --text-muted: #5A6577;
+      --card-white: #FFFFFF;
+      --border-subtle: #DFDCE8;
+      --error-coral: #D96B52;
+      --error-coral-soft: #FDEEEA;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--text-slate);
+      font-size: 14.5px;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 14px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Pastel Sky-Blue Header Card (2 Non-Overlapping Rows) */
+    .app-header {
+      background-color: var(--primary-sky);
+      border: 2px solid #5887BA;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(108, 155, 207, 0.24);
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.24);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      font-size: 18.5px;
+      font-weight: bold;
+      margin: 0;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .app-subtitle {
+      font-size: 12.5px;
+      color: #EEF5FC;
+      margin: 2px 0 0;
+    }
+
+    .header-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .star-pill {
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--accent-apricot);
+      color: var(--text-slate);
+      font-weight: bold;
+      font-size: 12.5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Buttons */
+    button {
+      font-family: Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      border: none;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.985);
+    }
+
+    button * {
+      pointer-events: none;
+    }
+
+    .btn-reset-all {
+      background-color: #FFFFFF;
+      border: 1.5px solid #D8E6F5;
+      color: var(--primary-sky-dark);
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-height: 36px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .btn-reset-all:hover {
+      background-color: var(--primary-sky-soft);
+    }
+
+    /* Cards & Section Headers */
+    .card {
+      background-color: var(--card-white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 15px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(45, 55, 72, 0.04);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--primary-sky-dark);
+      margin: 0;
+    }
+
+    .modus-status-badge {
+      font-size: 12px;
+      font-weight: bold;
+      background-color: var(--primary-sky-soft);
+      color: var(--primary-sky-dark);
+      border: 1px solid var(--primary-sky);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* STAP 1: Mode Selector Cards */
+    .mode-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 54px;
+      color: var(--text-slate);
+    }
+
+    .mode-btn:hover {
+      border-color: var(--primary-sky);
+    }
+
+    .mode-btn.active {
+      background-color: var(--primary-sky-soft);
+      border: 2px solid var(--primary-sky);
+      box-shadow: 0 2px 8px rgba(108, 155, 207, 0.18);
+    }
+
+    .mode-top-line {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .mode-name {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--text-slate);
+    }
+
+    .mode-btn.active .mode-name {
+      color: var(--primary-sky-dark);
+    }
+
+    .mode-chosen-pill {
+      display: none;
+      font-size: 12px;
+      font-weight: bold;
+      background-color: var(--sec-sage-soft);
+      color: #1F5936;
+      border: 1px solid var(--sec-sage);
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn.active .mode-chosen-pill {
+      display: inline-block;
+    }
+
+    .mode-desc {
+      display: block;
+      font-size: 13px;
+      font-weight: normal;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    /* STAP 2: 4 Training Modules */
+    .module-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .module-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 13px;
+      min-height: 56px;
+    }
+
+    .module-btn:hover {
+      border-color: var(--primary-sky);
+      background-color: var(--primary-sky-soft);
+    }
+
+    .module-btn.mixed-card {
+      background-color: var(--accent-apricot-soft);
+      border-color: var(--accent-apricot);
+    }
+
+    .module-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .module-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--primary-sky-soft);
+      color: var(--primary-sky-dark);
+      font-weight: bold;
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .module-btn.mixed-card .module-num {
+      background-color: var(--accent-apricot);
+      color: #FFFFFF;
+    }
+
+    .module-title {
+      font-size: 14.5px;
+      font-weight: bold;
+      color: var(--text-slate);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .module-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .module-arrow {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--primary-sky-dark);
+      flex-shrink: 0;
+    }
+
+    .module-btn.mixed-card .module-arrow {
+      color: #C96A33;
+    }
+
+    /* Exercise View */
+    .hidden {
+      display: none !important;
+    }
+
+    .ex-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-back,
+    .btn-help-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: bold;
+      padding: 10px 14px;
+      border-radius: 13px;
+      min-height: 48px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .btn-back {
+      background-color: var(--card-white);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-slate);
+    }
+
+    .btn-help-open {
+      background-color: var(--sec-lavender-soft);
+      border: 1.5px solid var(--sec-lavender);
+      color: var(--text-slate);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #EAE7F2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-sky), var(--sec-sage));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Problem Box (Always Visible at Top of Exercise) */
+    .problem-card {
+      background-color: var(--card-white);
+      border: 2px solid var(--primary-sky);
+      border-radius: 18px;
+      padding: 15px 14px;
+      margin-bottom: 14px;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: bold;
+      background-color: var(--primary-sky-soft);
+      color: var(--primary-sky-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .expression-display {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--text-slate);
+      text-align: center;
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .solving-area-wrap {
+      margin-top: 14px;
+    }
+
+    /* Strategy Picker (Module 4: Stap A) */
+    .strategy-box {
+      background-color: var(--accent-apricot-soft);
+      border: 2px solid var(--accent-apricot);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 14px;
+    }
+
+    .strategy-box.solved {
+      background-color: var(--sec-sage-soft);
+      border-color: var(--sec-sage);
+    }
+
+    .strategy-prompt {
+      font-size: 14px;
+      font-weight: bold;
+      margin: 0 0 9px;
+      color: var(--text-slate);
+    }
+
+    .strategy-solved-banner {
+      font-size: 14px;
+      font-weight: bold;
+      color: #1F5936;
+      margin: 0;
+    }
+
+    .strategy-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .strat-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--card-white);
+      border: 2px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--text-slate);
+      min-height: 48px;
+    }
+
+    .strat-btn.wrong {
+      background-color: var(--error-coral-soft);
+      border-color: var(--error-coral);
+      color: #8C2F1B;
+    }
+
+    /* Steps & Inputs */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 17px;
+      font-weight: bold;
+      background-color: var(--bg-cream);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .op-hint-badge {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: bold;
+      background-color: var(--sec-lavender-soft);
+      color: #463B66;
+      border: 1px solid var(--sec-lavender);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .math-input {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--text-slate);
+      background-color: #FFFFFF;
+      border: 2px solid var(--primary-sky);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+      width: 72px;
+      min-height: 44px;
+      outline: none;
+    }
+
+    .math-input.wide {
+      width: 108px;
+    }
+
+    .math-input:focus {
+      border-color: var(--accent-apricot);
+      box-shadow: 0 0 0 3px rgba(255, 159, 104, 0.25);
+    }
+
+    .math-input.is-correct {
+      border-color: var(--sec-sage);
+      background-color: var(--sec-sage-soft);
+    }
+
+    .math-input.is-wrong {
+      border-color: var(--error-coral);
+      background-color: var(--error-coral-soft);
+    }
+
+    .final-only-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 6px 0;
+    }
+
+    /* Action Buttons */
+    .btn-primary {
+      width: 100%;
+      background-color: var(--primary-sky);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 13px 16px;
+      border-radius: 14px;
+      min-height: 48px;
+      box-shadow: 0 3px 8px rgba(108, 155, 207, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-sky-dark);
+    }
+
+    .btn-next {
+      width: 100%;
+      background-color: var(--sec-sage);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 13px 16px;
+      border-radius: 14px;
+      min-height: 48px;
+      box-shadow: 0 3px 8px rgba(136, 201, 161, 0.3);
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .feedback-box.success {
+      background-color: var(--sec-sage-soft);
+      border: 2px solid var(--sec-sage);
+      color: #1E4D30;
+    }
+
+    .feedback-box.error {
+      background-color: var(--error-coral-soft);
+      border: 2px solid var(--error-coral);
+      color: #7A2918;
+    }
+
+    .feedback-title {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .solution-steps {
+      margin-top: 6px;
+      background-color: rgba(255, 255, 255, 0.88);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      color: var(--text-slate);
+    }
+
+    /* Help Modal ('Kijk en leer!') */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(45, 55, 72, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-cream);
+      border: 2px solid var(--sec-lavender);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 30px rgba(45, 55, 72, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #463B66;
+      margin: 0;
+    }
+
+    .btn-modal-close {
+      background-color: var(--sec-lavender-soft);
+      border: 1.5px solid var(--sec-lavender);
+      color: var(--text-slate);
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-height: 36px;
+    }
+
+    .modal-rule {
+      font-size: 14px;
+      color: var(--text-slate);
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+
+    .modal-example {
+      background-color: var(--card-white);
+      border: 1.5px solid var(--sec-lavender);
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    /* Summary View */
+    .summary-card {
+      background-color: var(--card-white);
+      border: 2px solid var(--sec-sage);
+      border-radius: 20px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .summary-stars {
+      font-size: 32px;
+      margin: 8px 0;
+    }
+
+    .summary-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 4px 0 8px;
+    }
+
+    .summary-score {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background-color: var(--sec-lavender-soft);
+      border: 2px solid var(--sec-lavender);
+      color: var(--text-slate);
+      font-size: 15px;
+      font-weight: bold;
+      padding: 12px 16px;
+      border-radius: 14px;
+      min-height: 48px;
+    }
+
+    /* Reset Confirmation Bar */
+    .reset-confirm-bar {
+      background-color: var(--accent-apricot-soft);
+      border: 2px solid var(--accent-apricot);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .reset-confirm-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini-yes {
+      background-color: var(--error-coral);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 10px;
+      min-height: 38px;
+    }
+
+    .btn-mini-no {
+      background-color: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-slate);
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 10px;
+      min-height: 38px;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header (2 Non-Overlapping Rows) -->
+    <header id="home-header" class="app-header">
+      <div class="header-top-row">
+        <div class="brand-badge" aria-hidden="true">6e</div>
+        <div>
+          <h1 class="app-title">Rekenkracht</h1>
+          <p class="app-subtitle">6e leerjaar &bull; Hoofdrekenen</p>
+        </div>
+      </div>
+      <div class="header-bottom-row">
+        <div class="star-pill" aria-label="Totaal verdiende sterren">
+          <span>⭐</span>
+          <span id="total-stars">0 sterren</span>
+        </div>
+        <button type="button" id="btn-reset-trigger" class="btn-reset-all" title="Wis alle voortgang en maak nieuwe oefeningen">
+          Alles opnieuw starten
+        </button>
+      </div>
+    </header>
+
+    <!-- Reset Confirmation Box -->
+    <div id="reset-confirm-box" class="reset-confirm-bar hidden">
+      <span>Alle sterren wissen en volledig nieuwe reeksen starten?</span>
+      <div class="reset-confirm-btns">
+        <button type="button" id="btn-reset-confirm" class="btn-mini-yes">Ja, wis alles</button>
+        <button type="button" id="btn-reset-cancel" class="btn-mini-no">Annuleren</button>
+      </div>
+    </div>
+
+    <!-- HOME VIEW -->
+    <main id="view-home">
+      <!-- STAP 1: Response Mode -->
+      <section class="card">
+        <div class="step-header">
+          <h2 class="step-title">STAP 1: KIES JE ANTWOORDMODUS</h2>
+          <span id="modus-status-badge" class="modus-status-badge">Modus: Afwisselend</span>
+        </div>
+        <div id="mode-selector" class="mode-grid" role="group" aria-label="Antwoordmodus kiezen">
+          <button type="button" class="mode-btn active" data-mode="alternating" aria-pressed="true">
+            <div class="mode-top-line">
+              <span class="mode-name">1. Afwisselend</span>
+              <span class="mode-chosen-pill">Gekozen ✓</span>
+            </div>
+            <span class="mode-desc">Wisselt automatisch tussen eindantwoord en tussenstappen</span>
+          </button>
+
+          <button type="button" class="mode-btn" data-mode="final" aria-pressed="false">
+            <div class="mode-top-line">
+              <span class="mode-name">2. Alleen het eindantwoord</span>
+              <span class="mode-chosen-pill">Gekozen ✓</span>
+            </div>
+            <span class="mode-desc">Reken snel uit je hoofd en vul enkel de uitkomst in</span>
+          </button>
+
+          <button type="button" class="mode-btn" data-mode="steps" aria-pressed="false">
+            <div class="mode-top-line">
+              <span class="mode-name">3. Met tussenstappen</span>
+              <span class="mode-chosen-pill">Gekozen ✓</span>
+            </div>
+            <span class="mode-desc">Vul alle tussenstappen in zoals in je rekenschrift</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STAP 2: Module Selector -->
+      <section class="card">
+        <div class="step-header">
+          <h2 class="step-title">STAP 2: KIES JE OEFENING (8 VRAGEN)</h2>
+        </div>
+        <div id="module-selector" class="module-grid">
+          <button type="button" class="module-btn" data-module="1">
+            <div class="module-left">
+              <span class="module-num">1</span>
+              <div>
+                <span class="module-title">Verwisselen, schakelen, splitsen en verdelen</span>
+                <span class="module-sub">Bv. 5 &times; 16 &times; 2 &bull; 16 &times; 4 &times; 25 &bull; 3 &times; 24</span>
+              </div>
+            </div>
+            <span class="module-arrow">&rarr;</span>
+          </button>
+
+          <button type="button" class="module-btn" data-module="2">
+            <div class="module-left">
+              <span class="module-num">2</span>
+              <div>
+                <span class="module-title">Vermenigvuldigen en delen via compenseren</span>
+                <span class="module-sub">Bv. 3 &times; 68 &bull; 495 : 5</span>
+              </div>
+            </div>
+            <span class="module-arrow">&rarr;</span>
+          </button>
+
+          <button type="button" class="module-btn" data-module="3">
+            <div class="module-left">
+              <span class="module-num">3</span>
+              <div>
+                <span class="module-title">Vermenigvuldigen en delen via transformeren</span>
+                <span class="module-sub">Bv. 5 &times; 24 &bull; 28 &times; 25 &bull; 45 : 15 &bull; 300 : 50</span>
+              </div>
+            </div>
+            <span class="module-arrow">&rarr;</span>
+          </button>
+
+          <button type="button" class="module-btn mixed-card" data-module="4">
+            <div class="module-left">
+              <span class="module-num">4</span>
+              <div>
+                <span class="module-title">Gemengde uitdaging</span>
+                <span class="module-sub">Kies eerst de juiste strategie en los dan op</span>
+              </div>
+            </div>
+            <span class="module-arrow">&rarr;</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- EXERCISE VIEW -->
+    <section id="view-exercise" class="hidden">
+      <div class="ex-top-bar">
+        <button type="button" id="btn-back-home" class="btn-back">&larr; Startscherm</button>
+        <button type="button" id="btn-open-help" class="btn-help-open">💡 Kijk en leer!</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">Vraag 1 van 8</span>
+          <span id="session-stars-label">Reeks: 0 ⭐</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 12.5%;"></div>
+        </div>
+      </div>
+
+      <!-- Math Problem Card (ALWAYS displayed prominently at the top) -->
+      <div id="problem-card" class="problem-card">
+        <span id="exercise-topic-tag" class="topic-tag">Deel 1</span>
+        <div id="exercise-expression" class="expression-display">5 &times; 16 &times; 2</div>
+
+        <!-- Solving Inputs (Revealed immediately in Modules 1-3, or after Stap A in Module 4) -->
+        <div id="solving-area-wrap" class="solving-area-wrap">
+          <div id="exercise-inputs-area"></div>
+        </div>
+      </div>
+
+      <!-- Mixed Challenge Strategy Picker (Module 4: Stap A below the visible expression) -->
+      <div id="strategy-picker-box" class="strategy-box hidden">
+        <div id="strategy-selection-content">
+          <p class="strategy-prompt">Stap A: Welke strategie past het best bij deze oefening?</p>
+          <div id="strategy-options" class="strategy-options">
+            <button type="button" class="strat-btn" data-strat="1">Verwisselen, schakelen of splitsen</button>
+            <button type="button" class="strat-btn" data-strat="2">Compenseren</button>
+            <button type="button" class="strat-btn" data-strat="3">Transformeren</button>
+          </div>
+        </div>
+        <p id="strategy-solved-text" class="strategy-solved-banner hidden"></p>
+      </div>
+
+      <!-- Instant Feedback -->
+      <div id="feedback-box" class="feedback-box hidden"></div>
+
+      <!-- Check / Next Action Buttons -->
+      <button type="button" id="btn-check-answer" class="btn-primary">Controleer mijn antwoord</button>
+      <button type="button" id="btn-next-question" class="btn-next hidden">Volgende oefening &rarr;</button>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="view-summary" class="hidden">
+      <div class="summary-card">
+        <div id="summary-stars-visual" class="summary-stars">⭐⭐⭐</div>
+        <h2 id="summary-heading" class="summary-title">Knap gedaan!</h2>
+        <p id="summary-score-text" class="summary-score">Je behaalde 8 op 8 sterren in deze reeks.</p>
+        <div class="summary-actions">
+          <button type="button" id="btn-play-again" class="btn-primary">Nieuwe reeks in dit onderdeel</button>
+          <button type="button" id="btn-summary-home" class="btn-secondary">Terug naar het startscherm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      Gemaakt door mevr. Ghayati L.
+    </footer>
+  </div>
+
+  <!-- Help Modal ('Kijk en leer!') -->
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-help-title" class="modal-title">💡 Kijk en leer!</h3>
+        <button type="button" id="btn-close-help" class="btn-modal-close">Sluiten &times;</button>
+      </div>
+      <p id="modal-help-rule" class="modal-rule"></p>
+      <div id="modal-help-example" class="modal-example"></div>
+      <button type="button" id="btn-close-help-bottom" class="btn-primary">Ik snap het, verder rekenen!</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'rekenkracht_6e_state_v4';
+
+      const MODE_LABELS = {
+        alternating: 'Modus: Afwisselend',
+        final: 'Modus: Alleen het eindantwoord',
+        steps: 'Modus: Met tussenstappen'
+      };
+
+      const STRATEGY_NAMES = {
+        1: 'Verwisselen, schakelen of splitsen',
+        2: 'Compenseren',
+        3: 'Transformeren'
+      };
+
+      let appState = {
+        totalStars: 0,
+        selectedMode: 'alternating',
+        usedSignatures: []
+      };
+
+      let session = {
+        moduleId: 1,
+        questions: [],
+        currentIndex: 0,
+        sessionStars: 0,
+        strategySolved: false,
+        answered: false
+      };
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.totalStars === 'number') appState.totalStars = parsed.totalStars;
+            if (['alternating', 'final', 'steps'].includes(parsed.selectedMode)) {
+              appState.selectedMode = parsed.selectedMode;
+            }
+            if (Array.isArray(parsed.usedSignatures)) {
+              appState.usedSignatures = parsed.usedSignatures.slice(-160);
+            }
+          }
+        } catch (e) {
+          // Safe fallback when storage is unavailable
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {
+          // Safe fallback
+        }
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function formatNum(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function parseUserInt(str) {
+        if (typeof str !== 'string') return NaN;
+        const cleaned = str.replace(/\s+/g, '');
+        if (!/^-?\d+$/.test(cleaned)) return NaN;
+        return parseInt(cleaned, 10);
+      }
+
+      function isRoundAnchor(n) {
+        return n === 10 || n === 100 || n === 1000 || n % 10 === 0;
+      }
+
+      // Dual touch + click handler with debounce protection
+      function bindTap(element, handler) {
+        if (!element) return;
+        let lastTapTime = 0;
+        const trigger = function (e) {
+          const now = Date.now();
+          if (now - lastTapTime < 280) return;
+          lastTapTime = now;
+          handler(e);
+        };
+        element.addEventListener('pointerup', function (e) {
+          if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+            trigger(e);
+          }
+        });
+        element.addEventListener('click', function (e) {
+          trigger(e);
+        });
+      }
+
+      const HELP_CONTENT = {
+        verwisselen: {
+          title: '💡 Kijk en leer! — Verwisselen',
+          rule: 'Bij de vermenigvuldiging mag ik de factoren van plaats <strong>verwisselen</strong> om eerst 10, 100 of 1 000 te maken.',
+          example: '<strong>5 &times; 16 &times; 2</strong> = 5 &times; 2 &times; 16<br>= 10 &times; 16<br>= <strong>160</strong>'
+        },
+        schakelen: {
+          title: '💡 Kijk en leer! — Schakelen',
+          rule: 'Bij de vermenigvuldiging mag ik de factoren <strong>schakelen</strong> (samen nemen met haakjes) om handig te rekenen.',
+          example: '<strong>16 &times; 4 &times; 25</strong> = 16 &times; (4 &times; 25)<br>= 16 &times; 100<br>= <strong>1 600</strong>'
+        },
+        splitsen: {
+          title: '💡 Kijk en leer! — Splitsen en verdelen',
+          rule: 'Ik <strong>splits</strong> het getal in tientallen en eenheden, en ik <strong>verdeel</strong> de vermenigvuldiging over beide delen.',
+          example: '<strong>3 &times; 24</strong> = 3 &times; (20 + 4)<br>= (3 &times; 20) + (3 &times; 4)<br>= 60 + 12 = <strong>72</strong>'
+        },
+        comp_mul: {
+          title: '💡 Kijk en leer! — Vermenigvuldigen via compenseren',
+          rule: 'Rond het getal vlak bij een rond tiental naar boven af en trek daarna het verschil er weer af.',
+          example: '<strong>3 &times; 68</strong> = 3 &times; (70 &minus; 2)<br>= (3 &times; 70) &minus; (3 &times; 2)<br>= 210 &minus; 6 = <strong>204</strong>'
+        },
+        comp_div: {
+          title: '💡 Kijk en leer! — Delen via compenseren',
+          rule: 'Rond het deeltal naar boven af tot een handig veelvoud en trek het te veel gedeelde stuk weer af.',
+          example: '<strong>495 : 5</strong> = (500 &minus; 5) : 5<br>= (500 : 5) &minus; (5 : 5)<br>= 100 &minus; 1 = <strong>99</strong>'
+        },
+        trans_mul: {
+          title: '💡 Kijk en leer! — Vermenigvuldigen via transformeren',
+          rule: 'Vermenigvuldig de ene factor (bv. &times; 2 of &times; 4) en deel de andere factor door hetzelfde getal (: 2 of : 4).',
+          example: '<strong>5 &times; 24</strong> = 10 &times; 12 = <strong>120</strong> (&times; 2 en : 2)<br><strong>28 &times; 25</strong> = 7 &times; 100 = <strong>700</strong> (: 4 en &times; 4)'
+        },
+        trans_div: {
+          title: '💡 Kijk en leer! — Delen via transformeren',
+          rule: 'Deel of vermenigvuldig zowel het deeltal als de deler door hetzelfde getal. De uitkomst blijft gelijk!',
+          example: '<strong>45 : 15</strong> = 9 : 3 = <strong>3</strong> (: 5)<br><strong>300 : 50</strong> = 600 : 100 = <strong>6</strong> (&times; 2)<br><strong>15 000 : 300</strong> = 150 : 3 = <strong>50</strong> (: 100)'
+        }
+      };
+
+      // ==========================================
+      // PEDAGOGICAL GENERATORS
+      // ==========================================
+      function generateModule1Question() {
+        const subType = pickRandom(['verwisselen', 'schakelen', 'splitsen']);
+
+        if (subType === 'verwisselen') {
+          const pairs = [
+            [5, 2, 10],
+            [2, 5, 10],
+            [25, 4, 100],
+            [4, 25, 100],
+            [50, 2, 100],
+            [2, 50, 100],
+            [125, 8, 1000],
+            [8, 125, 1000],
+            [20, 5, 100]
+          ];
+          const [f1, f3, anchor] = pickRandom(pairs);
+          let middle = randInt(11, 39);
+          while (middle % 10 === 0 || middle === f1 || middle === f3) {
+            middle = randInt(11, 39);
+          }
+          const answer = anchor * middle;
+          if (f1 * middle * f3 !== answer || f1 * f3 !== anchor) return null;
+
+          return {
+            signature: `m1_verw_${f1}_${middle}_${f3}`,
+            strategyId: 1,
+            helpKey: 'verwisselen',
+            topicLabel: 'Deel 1 • Verwisselen',
+            expression: `${f1} × ${middle} × ${f3}`,
+            answer: answer,
+            solutionLines: [
+              `${f1} × ${middle} × ${f3} = ${f1} × ${f3} × ${middle}`,
+              `= ${formatNum(anchor)} × ${middle}`,
+              `= ${formatNum(answer)}`
+            ],
+            stepRows: [
+              { parts: ['=', { id: 'a1', width: 'normal' }, '×', { id: 'a2', width: 'normal' }, '×', { id: 'a3', width: 'normal' }] },
+              { parts: ['=', { id: 'b1', width: 'wide' }, '×', { id: 'b2', width: 'normal' }] },
+              { parts: ['=', { id: 'final', width: 'wide' }] }
+            ],
+            validateSteps: function (vals) {
+              const sortedOrig = [f1, middle, f3].sort((x, y) => x - y);
+              const sortedUser = [vals.a1, vals.a2, vals.a3].sort((x, y) => x - y);
+              const sameFactors =
+                sortedOrig[0] === sortedUser[0] &&
+                sortedOrig[1] === sortedUser[1] &&
+                sortedOrig[2] === sortedUser[2];
+              const movedTogether =
+                (vals.a1 * vals.a2 === anchor) || (vals.a2 * vals.a3 === anchor);
+              const row1Ok = sameFactors && movedTogether;
+
+              const row2Ok =
+                (vals.b1 === anchor && vals.b2 === middle) ||
+                (vals.b1 === middle && vals.b2 === anchor);
+              const finalOk = vals.final === answer;
+              return {
+                allCorrect: row1Ok && row2Ok && finalOk,
+                fieldStatus: {
+                  a1: row1Ok, a2: row1Ok, a3: row1Ok,
+                  b1: row2Ok, b2: row2Ok,
+                  final: finalOk
+                }
+              };
+            }
+          };
+        }
+
+        if (subType === 'schakelen') {
+          const pairs = [
+            [4, 25, 100],
+            [25, 4, 100],
+            [2, 50, 100],
+            [50, 2, 100],
+            [5, 20, 100],
+            [20, 5, 100],
+            [8, 125, 1000],
+            [5, 2, 10]
+          ];
+          const [f2, f3, anchor] = pickRandom(pairs);
+          let f1 = randInt(7, 29);
+          while (f1 % 10 === 0 || f1 === f2 || f1 === f3) {
+            f1 = randInt(7, 29);
+          }
+          const answer = f1 * anchor;
+          if (f1 * f2 * f3 !== answer || f2 * f3 !== anchor) return null;
+
+          return {
+            signature: `m1_schak_${f1}_${f2}_${f3}`,
+            strategyId: 1,
+            helpKey: 'schakelen',
+            topicLabel: 'Deel 1 • Schakelen',
+            expression: `${f1} × ${f2} × ${f3}`,
+            answer: answer,
+            solutionLines: [
+              `${f1} × ${f2} × ${f3} = ${f1} × (${f2} × ${f3})`,
+              `= ${f1} × ${formatNum(anchor)}`,
+              `= ${formatNum(answer)}`
+            ],
+            stepRows: [
+              { parts: ['=', { id: 'a1', width: 'normal' }, '× (', { id: 'a2', width: 'normal' }, '×', { id: 'a3', width: 'normal' }, ')'] },
+              { parts: ['=', { id: 'b1', width: 'normal' }, '×', { id: 'b2', width: 'wide' }] },
+              { parts: ['=', { id: 'final', width: 'wide' }] }
+            ],
+            validateSteps: function (vals) {
+              const row1Ok =
+                vals.a1 === f1 &&
+                ((vals.a2 === f2 && vals.a3 === f3) || (vals.a2 === f3 && vals.a3 === f2));
+              const row2Ok =
+                (vals.b1 === f1 && vals.b2 === anchor) ||
+                (vals.b1 === anchor && vals.b2 === f1);
+              const finalOk = vals.final === answer;
+              return {
+                allCorrect: row1Ok && row2Ok && finalOk,
+                fieldStatus: {
+                  a1: row1Ok, a2: row1Ok, a3: row1Ok,
+                  b1: row2Ok, b2: row2Ok,
+                  final: finalOk
+                }
+              };
+            }
+          };
+        }
+
+        // Splitsen en verdelen
+        const factor = randInt(3, 8);
+        const tens = randInt(2, 7) * 10;
+        const units = pickRandom([2, 3, 4, 6, 7]);
+        const twoDigit = tens + units;
+        const part1 = factor * tens;
+        const part2 = factor * units;
+        const answer = part1 + part2;
+        if (factor * twoDigit !== answer) return null;
+
+        return {
+          signature: `m1_split_${factor}_${twoDigit}`,
+          strategyId: 1,
+          helpKey: 'splitsen',
+          topicLabel: 'Deel 1 • Splitsen en verdelen',
+          expression: `${factor} × ${twoDigit}`,
+          answer: answer,
+          solutionLines: [
+            `${factor} × ${twoDigit} = ${factor} × (${tens} + ${units})`,
+            `= (${factor} × ${tens}) + (${factor} × ${units})`,
+            `= ${part1} + ${part2} = ${formatNum(answer)}`
+          ],
+          stepRows: [
+            { parts: ['=', `${factor} × (`, { id: 's1', width: 'normal' }, '+', { id: 's2', width: 'normal' }, ')'] },
+            { parts: ['=', { id: 'p1', width: 'wide' }, '+', { id: 'p2', width: 'normal' }] },
+            { parts: ['=', { id: 'final', width: 'wide' }] }
+          ],
+          validateSteps: function (vals) {
+            const splitOk =
+              (vals.s1 === tens && vals.s2 === units) ||
+              (vals.s1 === units && vals.s2 === tens);
+            const distOk =
+              (vals.p1 === part1 && vals.p2 === part2) ||
+              (vals.p1 === part2 && vals.p2 === part1);
+            const finalOk = vals.final === answer;
+            return {
+              allCorrect: splitOk && distOk && finalOk,
+              fieldStatus: {
+                s1: splitOk, s2: splitOk,
+                p1: distOk, p2: distOk,
+                final: finalOk
+              }
+            };
+          }
+        };
+      }
+
+      function generateModule2Question() {
+        const subType = pickRandom(['comp_mul', 'comp_div']);
+
+        if (subType === 'comp_mul') {
+          const factor = randInt(3, 8);
+          const roundTens = randInt(3, 9) * 10;
+          const diff = pickRandom([1, 2, 3]);
+          const number = roundTens - diff;
+          const part1 = factor * roundTens;
+          const part2 = factor * diff;
+          const answer = part1 - part2;
+          if (factor * number !== answer) return null;
+
+          return {
+            signature: `m2_mul_${factor}_${number}`,
+            strategyId: 2,
+            helpKey: 'comp_mul',
+            topicLabel: 'Deel 2 • Vermenigvuldigen via compenseren',
+            expression: `${factor} × ${number}`,
+            answer: answer,
+            solutionLines: [
+              `${factor} × ${number} = ${factor} × (${roundTens} − ${diff})`,
+              `= (${factor} × ${roundTens}) − (${factor} × ${diff})`,
+              `= ${part1} − ${part2} = ${formatNum(answer)}`
+            ],
+            stepRows: [
+              { parts: ['=', `${factor} × (`, { id: 'r1', width: 'normal' }, '−', { id: 'r2', width: 'normal' }, ')'] },
+              { parts: ['=', { id: 'p1', width: 'wide' }, '−', { id: 'p2', width: 'normal' }] },
+              { parts: ['=', { id: 'final', width: 'wide' }] }
+            ],
+            validateSteps: function (vals) {
+              const roundOk = vals.r1 === roundTens && vals.r2 === diff;
+              const compOk = vals.p1 === part1 && vals.p2 === part2;
+              const finalOk = vals.final === answer;
+              return {
+                allCorrect: roundOk && compOk && finalOk,
+                fieldStatus: {
+                  r1: roundOk, r2: roundOk,
+                  p1: compOk, p2: compOk,
+                  final: finalOk
+                }
+              };
+            }
+          };
+        }
+
+        // Delen via compenseren
+        const divisor = pickRandom([3, 4, 5, 6, 7, 8, 9]);
+        const multBase = pickRandom([30, 40, 50, 60, 70, 80, 90, 100]);
+        const roundDividend = divisor * multBase;
+        const subMult = pickRandom([1, 2]);
+        const excess = divisor * subMult;
+        const dividend = roundDividend - excess;
+        const q1 = roundDividend / divisor;
+        const q2 = excess / divisor;
+        const answer = q1 - q2;
+        if (!Number.isInteger(answer) || dividend / divisor !== answer) return null;
+
+        return {
+          signature: `m2_div_${dividend}_${divisor}`,
+          strategyId: 2,
+          helpKey: 'comp_div',
+          topicLabel: 'Deel 2 • Delen via compenseren',
+          expression: `${formatNum(dividend)} : ${divisor}`,
+          answer: answer,
+          solutionLines: [
+            `${formatNum(dividend)} : ${divisor} = (${formatNum(roundDividend)} − ${excess}) : ${divisor}`,
+            `= (${formatNum(roundDividend)} : ${divisor}) − (${excess} : ${divisor})`,
+            `= ${q1} − ${q2} = ${formatNum(answer)}`
+          ],
+          stepRows: [
+            { parts: ['= (', { id: 'r1', width: 'wide' }, '−', { id: 'r2', width: 'normal' }, `) : ${divisor}`] },
+            { parts: ['=', { id: 'q1', width: 'normal' }, '−', { id: 'q2', width: 'normal' }] },
+            { parts: ['=', { id: 'final', width: 'wide' }] }
+          ],
+          validateSteps: function (vals) {
+            const roundOk = vals.r1 === roundDividend && vals.r2 === excess;
+            const compOk = vals.q1 === q1 && vals.q2 === q2;
+            const finalOk = vals.final === answer;
+            return {
+              allCorrect: roundOk && compOk && finalOk,
+              fieldStatus: {
+                r1: roundOk, r2: roundOk,
+                q1: compOk, q2: compOk,
+                final: finalOk
+              }
+            };
+          }
+        };
+      }
+
+      function generateModule3Question() {
+        const subType = pickRandom(['trans_mul', 'trans_div']);
+
+        if (subType === 'trans_mul') {
+          const pattern = pickRandom(['5_even', '25_mult4']);
+          if (pattern === '5_even') {
+            const half = randInt(11, 48);
+            const other = half * 2;
+            const a = 5;
+            const b = other;
+            const tA = 10;
+            const tB = half;
+            const answer = tA * tB;
+            if (a * b !== answer) return null;
+
+            return {
+              signature: `m3_mul5_${b}`,
+              strategyId: 3,
+              helpKey: 'trans_mul',
+              topicLabel: 'Deel 3 • Vermenigvuldigen via transformeren',
+              expression: `${a} × ${b}`,
+              answer: answer,
+              solutionLines: [
+                `${a} × ${b} = ${tA} × ${tB}`,
+                `= ${formatNum(answer)}`
+              ],
+              stepRows: [
+                { parts: ['=', { id: 't1', width: 'normal' }, '×', { id: 't2', width: 'normal' }], hintBadge: '× 2 en : 2' },
+                { parts: ['=', { id: 'final', width: 'wide' }] }
+              ],
+              validateSteps: function (vals) {
+                const sameProduct = vals.t1 * vals.t2 === answer;
+                const isTransformed = !(vals.t1 === a && vals.t2 === b) && !(vals.t1 === b && vals.t2 === a);
+                const hasAnchor = isRoundAnchor(vals.t1) || isRoundAnchor(vals.t2);
+                const transOk = sameProduct && isTransformed && hasAnchor;
+                const finalOk = vals.final === answer;
+                return {
+                  allCorrect: transOk && finalOk,
+                  fieldStatus: { t1: transOk, t2: transOk, final: finalOk }
+                };
+              }
+            };
+          } else {
+            const quarter = randInt(4, 19);
+            const a = quarter * 4;
+            const b = 25;
+            const tA = quarter;
+            const tB = 100;
+            const answer = tA * tB;
+            if (a * b !== answer) return null;
+
+            return {
+              signature: `m3_mul25_${a}`,
+              strategyId: 3,
+              helpKey: 'trans_mul',
+              topicLabel: 'Deel 3 • Vermenigvuldigen via transformeren',
+              expression: `${a} × ${b}`,
+              answer: answer,
+              solutionLines: [
+                `${a} × ${b} = ${tA} × ${tB}`,
+                `= ${formatNum(answer)}`
+              ],
+              stepRows: [
+                { parts: ['=', { id: 't1', width: 'normal' }, '×', { id: 't2', width: 'wide' }], hintBadge: ': 4 en × 4' },
+                { parts: ['=', { id: 'final', width: 'wide' }] }
+              ],
+              validateSteps: function (vals) {
+                const sameProduct = vals.t1 * vals.t2 === answer;
+                const isTransformed = !(vals.t1 === a && vals.t2 === b) && !(vals.t1 === b && vals.t2 === a);
+                const hasAnchor = isRoundAnchor(vals.t1) || isRoundAnchor(vals.t2);
+                const transOk = sameProduct && isTransformed && hasAnchor;
+                const finalOk = vals.final === answer;
+                return {
+                  allCorrect: transOk && finalOk,
+                  fieldStatus: { t1: transOk, t2: transOk, final: finalOk }
+                };
+              }
+            };
+          }
+        }
+
+        // Delen via transformeren
+        const divPattern = pickRandom(['div5', 'mul2_50', 'div100']);
+        if (divPattern === 'div5') {
+          const smallDivisor = pickRandom([3, 4, 6, 7, 8, 9]);
+          const quotient = randInt(2, 9);
+          const smallDividend = smallDivisor * quotient;
+          const dividend = smallDividend * 5;
+          const divisor = smallDivisor * 5;
+          if (dividend / divisor !== quotient) return null;
+
+          return {
+            signature: `m3_div5_${dividend}_${divisor}`,
+            strategyId: 3,
+            helpKey: 'trans_div',
+            topicLabel: 'Deel 3 • Delen via transformeren',
+            expression: `${dividend} : ${divisor}`,
+            answer: quotient,
+            solutionLines: [
+              `${dividend} : ${divisor} = ${smallDividend} : ${smallDivisor}`,
+              `= ${quotient}`
+            ],
+            stepRows: [
+              { parts: ['=', { id: 't1', width: 'normal' }, ':', { id: 't2', width: 'normal' }], hintBadge: ': 5' },
+              { parts: ['=', { id: 'final', width: 'normal' }] }
+            ],
+            validateSteps: function (vals) {
+              const validRatio = vals.t2 > 0 && vals.t1 / vals.t2 === quotient && Number.isInteger(vals.t1) && Number.isInteger(vals.t2);
+              const isTransformed = !(vals.t1 === dividend && vals.t2 === divisor);
+              const transOk = validRatio && isTransformed;
+              const finalOk = vals.final === quotient;
+              return {
+                allCorrect: transOk && finalOk,
+                fieldStatus: { t1: transOk, t2: transOk, final: finalOk }
+              };
+            }
+          };
+        }
+
+        if (divPattern === 'mul2_50') {
+          const quotient = randInt(3, 14);
+          const scaledDividend = quotient * 100;
+          const scaledDivisor = 100;
+          const dividend = scaledDividend / 2;
+          const divisor = 50;
+          if (dividend / divisor !== quotient) return null;
+
+          return {
+            signature: `m3_div50_${dividend}`,
+            strategyId: 3,
+            helpKey: 'trans_div',
+            topicLabel: 'Deel 3 • Delen via transformeren',
+            expression: `${formatNum(dividend)} : ${divisor}`,
+            answer: quotient,
+            solutionLines: [
+              `${formatNum(dividend)} : ${divisor} = ${formatNum(scaledDividend)} : ${scaledDivisor}`,
+              `= ${quotient}`
+            ],
+            stepRows: [
+              { parts: ['=', { id: 't1', width: 'wide' }, ':', { id: 't2', width: 'wide' }], hintBadge: '× 2' },
+              { parts: ['=', { id: 'final', width: 'normal' }] }
+            ],
+            validateSteps: function (vals) {
+              const validRatio = vals.t2 > 0 && vals.t1 / vals.t2 === quotient && Number.isInteger(vals.t1) && Number.isInteger(vals.t2);
+              const isTransformed = !(vals.t1 === dividend && vals.t2 === divisor);
+              const transOk = validRatio && isTransformed;
+              const finalOk = vals.final === quotient;
+              return {
+                allCorrect: transOk && finalOk,
+                fieldStatus: { t1: transOk, t2: transOk, final: finalOk }
+              };
+            }
+          };
+        }
+
+        // div100
+        const smallDivisor = pickRandom([3, 4, 5, 6, 7, 8, 9]);
+        const quotient = randInt(2, 9) * 10;
+        const smallDividend = smallDivisor * quotient;
+        const dividend = smallDividend * 100;
+        const divisor = smallDivisor * 100;
+        if (dividend / divisor !== quotient) return null;
+
+        return {
+          signature: `m3_div100_${dividend}_${divisor}`,
+          strategyId: 3,
+          helpKey: 'trans_div',
+          topicLabel: 'Deel 3 • Delen via transformeren',
+          expression: `${formatNum(dividend)} : ${formatNum(divisor)}`,
+          answer: quotient,
+          solutionLines: [
+            `${formatNum(dividend)} : ${formatNum(divisor)} = ${smallDividend} : ${smallDivisor}`,
+            `= ${quotient}`
+          ],
+          stepRows: [
+            { parts: ['=', { id: 't1', width: 'wide' }, ':', { id: 't2', width: 'normal' }], hintBadge: ': 100' },
+            { parts: ['=', { id: 'final', width: 'wide' }] }
+          ],
+          validateSteps: function (vals) {
+            const validRatio = vals.t2 > 0 && vals.t1 / vals.t2 === quotient && Number.isInteger(vals.t1) && Number.isInteger(vals.t2);
+            const isTransformed = !(vals.t1 === dividend && vals.t2 === divisor);
+            const transOk = validRatio && isTransformed;
+            const finalOk = vals.final === quotient;
+            return {
+              allCorrect: transOk && finalOk,
+              fieldStatus: { t1: transOk, t2: transOk, final: finalOk }
+            };
+          }
+        };
+      }
+
+      function buildSeries(moduleId) {
+        const questions = [];
+        const sessionSignatures = new Set();
+        let safetyCounter = 0;
+
+        while (questions.length < 8 && safetyCounter < 450) {
+          safetyCounter++;
+          let targetMod = moduleId;
+          if (moduleId === 4) {
+            targetMod = (questions.length % 3) + 1;
+          }
+
+          let q = null;
+          if (targetMod === 1) q = generateModule1Question();
+          else if (targetMod === 2) q = generateModule2Question();
+          else if (targetMod === 3) q = generateModule3Question();
+
+          if (!q || typeof q.answer !== 'number' || !Number.isFinite(q.answer)) continue;
+          if (sessionSignatures.has(q.signature)) continue;
+          if (appState.usedSignatures.includes(q.signature) && safetyCounter < 280) continue;
+
+          let qMode = appState.selectedMode;
+          if (qMode === 'alternating') {
+            qMode = questions.length % 2 === 0 ? 'final' : 'steps';
+          }
+          q.displayMode = qMode;
+
+          sessionSignatures.add(q.signature);
+          appState.usedSignatures.push(q.signature);
+          questions.push(q);
+        }
+
+        if (moduleId === 4) {
+          for (let i = questions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [questions[i], questions[j]] = [questions[j], questions[i]];
+          }
+          if (appState.selectedMode === 'alternating') {
+            questions.forEach((item, idx) => {
+              item.displayMode = idx % 2 === 0 ? 'final' : 'steps';
+            });
+          }
+        }
+
+        if (appState.usedSignatures.length > 160) {
+          appState.usedSignatures = appState.usedSignatures.slice(-160);
+        }
+        saveState();
+        return questions;
+      }
+
+      // ==========================================
+      // DOM REFERENCES & UI RENDERING
+      // ==========================================
+      const elTotalStars = document.getElementById('total-stars');
+      const elModusBadge = document.getElementById('modus-status-badge');
+      const elModeButtons = document.querySelectorAll('.mode-btn');
+      const elHomeHeader = document.getElementById('home-header');
+      const elViewHome = document.getElementById('view-home');
+      const elViewExercise = document.getElementById('view-exercise');
+      const elViewSummary = document.getElementById('view-summary');
+      const elResetBox = document.getElementById('reset-confirm-box');
+      const elHelpModal = document.getElementById('help-modal');
+
+      function updateHomeUI() {
+        elTotalStars.textContent = `${appState.totalStars} ${appState.totalStars === 1 ? 'ster' : 'sterren'}`;
+        elModusBadge.textContent = MODE_LABELS[appState.selectedMode] || 'Modus: Afwisselend';
+
+        elModeButtons.forEach((btn) => {
+          const isSelected = btn.dataset.mode === appState.selectedMode;
+          btn.classList.toggle('active', isSelected);
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+      }
+
+      function showView(viewName) {
+        elViewHome.classList.add('hidden');
+        elViewExercise.classList.add('hidden');
+        elViewSummary.classList.add('hidden');
+        elHomeHeader.classList.add('hidden');
+
+        if (viewName === 'home') {
+          elHomeHeader.classList.remove('hidden');
+          elViewHome.classList.remove('hidden');
+        }
+        if (viewName === 'exercise') {
+          elResetBox.classList.add('hidden');
+          elViewExercise.classList.remove('hidden');
+        }
+        if (viewName === 'summary') {
+          elHomeHeader.classList.remove('hidden');
+          elViewSummary.classList.remove('hidden');
+        }
+      }
+
+      function startModule(moduleId) {
+        session = {
+          moduleId: moduleId,
+          questions: buildSeries(moduleId),
+          currentIndex: 0,
+          sessionStars: 0,
+          strategySolved: moduleId !== 4,
+          answered: false
+        };
+        showView('exercise');
+        renderCurrentQuestion();
+      }
+
+      function openHelpModal() {
+        const q = session.questions[session.currentIndex];
+        if (!q) return;
+        const info = HELP_CONTENT[q.helpKey];
+        document.getElementById('modal-help-title').textContent = info.title;
+        document.getElementById('modal-help-rule').innerHTML = info.rule;
+        document.getElementById('modal-help-example').innerHTML = info.example;
+        elHelpModal.classList.remove('hidden');
+      }
+
+      function closeHelpModal() {
+        elHelpModal.classList.add('hidden');
+      }
+
+      function renderCurrentQuestion() {
+        const q = session.questions[session.currentIndex];
+        session.answered = false;
+        session.strategySolved = session.moduleId !== 4;
+
+        const qNum = session.currentIndex + 1;
+        document.getElementById('progress-label').textContent = `Vraag ${qNum} van 8`;
+        document.getElementById('session-stars-label').textContent = `Reeks: ${session.sessionStars} ⭐`;
+        document.getElementById('progress-fill').style.width = `${(qNum / 8) * 100}%`;
+
+        // Always display the math problem card prominently at the top
+        const topicText =
+          session.moduleId === 4 && !session.strategySolved
+            ? 'Deel 4 • Gemengde uitdaging'
+            : q.topicLabel;
+        document.getElementById('exercise-topic-tag').textContent = topicText;
+        document.getElementById('exercise-expression').textContent = q.expression;
+
+        const feedbackBox = document.getElementById('feedback-box');
+        feedbackBox.className = 'feedback-box hidden';
+        feedbackBox.innerHTML = '';
+
+        const btnCheck = document.getElementById('btn-check-answer');
+        const btnNext = document.getElementById('btn-next-question');
+        btnCheck.classList.remove('hidden');
+        btnNext.classList.add('hidden');
+
+        const stratBox = document.getElementById('strategy-picker-box');
+        const stratSelectionContent = document.getElementById('strategy-selection-content');
+        const stratSolvedText = document.getElementById('strategy-solved-text');
+        const solvingAreaWrap = document.getElementById('solving-area-wrap');
+        const stratBtns = document.querySelectorAll('.strat-btn');
+
+        stratBtns.forEach((b) => {
+          b.classList.remove('wrong');
+          b.disabled = false;
+        });
+
+        if (session.moduleId === 4) {
+          stratBox.classList.remove('hidden', 'solved');
+          stratSelectionContent.classList.remove('hidden');
+          stratSolvedText.classList.add('hidden');
+          solvingAreaWrap.classList.add('hidden');
+          btnCheck.classList.add('hidden');
+        } else {
+          stratBox.classList.add('hidden');
+          solvingAreaWrap.classList.remove('hidden');
+        }
+
+        const inputsArea = document.getElementById('exercise-inputs-area');
+        inputsArea.innerHTML = '';
+
+        if (q.displayMode === 'final') {
+          const box = document.createElement('div');
+          box.className = 'final-only-box';
+          box.innerHTML = `
+            <span>=</span>
+            <input type="text" inputmode="numeric" pattern="[0-9\\s]*" class="math-input wide" data-field="final" placeholder="?" autocomplete="off" aria-label="Eindantwoord" />
+          `;
+          inputsArea.appendChild(box);
+        } else {
+          const stepsWrap = document.createElement('div');
+          stepsWrap.className = 'steps-container';
+
+          q.stepRows.forEach((row) => {
+            const rowEl = document.createElement('div');
+            rowEl.className = 'step-row';
+
+            row.parts.forEach((part) => {
+              if (typeof part === 'string') {
+                const span = document.createElement('span');
+                span.textContent = part;
+                rowEl.appendChild(span);
+              } else {
+                const inp = document.createElement('input');
+                inp.type = 'text';
+                inp.setAttribute('inputmode', 'numeric');
+                inp.setAttribute('pattern', '[0-9\\s]*');
+                inp.autocomplete = 'off';
+                inp.placeholder = '?';
+                inp.dataset.field = part.id;
+                inp.className = 'math-input' + (part.width === 'wide' ? ' wide' : '');
+                rowEl.appendChild(inp);
+              }
+            });
+
+            if (row.hintBadge) {
+              const badge = document.createElement('span');
+              badge.className = 'op-hint-badge';
+              badge.textContent = row.hintBadge;
+              rowEl.appendChild(badge);
+            }
+
+            stepsWrap.appendChild(rowEl);
+          });
+
+          inputsArea.appendChild(stepsWrap);
+        }
+
+        const allInputs = inputsArea.querySelectorAll('input');
+        allInputs.forEach((inp) => {
+          inp.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (!session.answered) {
+                evaluateAnswer();
+              } else {
+                goNextQuestion();
+              }
+            }
+          });
+        });
+      }
+
+      function handleStrategySelection(chosenStratId, btnElement) {
+        if (session.strategySolved) return;
+        const q = session.questions[session.currentIndex];
+        const feedbackBox = document.getElementById('feedback-box');
+
+        if (chosenStratId === q.strategyId) {
+          session.strategySolved = true;
+          feedbackBox.classList.add('hidden');
+
+          const stratBox = document.getElementById('strategy-picker-box');
+          const stratSelectionContent = document.getElementById('strategy-selection-content');
+          const stratSolvedText = document.getElementById('strategy-solved-text');
+
+          stratBox.classList.add('solved');
+          stratSelectionContent.classList.add('hidden');
+          stratSolvedText.textContent = `✓ Goed gezien! Dit pakken we aan met: ${STRATEGY_NAMES[q.strategyId]}.`;
+          stratSolvedText.classList.remove('hidden');
+
+          document.getElementById('exercise-topic-tag').textContent = q.topicLabel;
+          document.getElementById('solving-area-wrap').classList.remove('hidden');
+          document.getElementById('btn-check-answer').classList.remove('hidden');
+        } else {
+          btnElement.classList.add('wrong');
+          feedbackBox.className = 'feedback-box error';
+          feedbackBox.innerHTML = `<span class="feedback-title">Niet helemaal!</span>Kijk goed naar de getallen in de opgave en kies een andere strategie.`;
+          feedbackBox.classList.remove('hidden');
+        }
+      }
+
+      function evaluateAnswer() {
+        if (session.answered || !session.strategySolved) return;
+        const q = session.questions[session.currentIndex];
+        const inputs = document.querySelectorAll('#exercise-inputs-area input');
+        const feedbackBox = document.getElementById('feedback-box');
+
+        const values = {};
+        let hasMissing = false;
+
+        inputs.forEach((inp) => {
+          const parsed = parseUserInt(inp.value);
+          if (Number.isNaN(parsed)) {
+            hasMissing = true;
+          }
+          values[inp.dataset.field] = parsed;
+        });
+
+        if (hasMissing) {
+          feedbackBox.className = 'feedback-box error';
+          feedbackBox.innerHTML = `<span class="feedback-title">Vul eerst alle vakjes in!</span>Controleer of je overal een getal hebt ingevuld.`;
+          feedbackBox.classList.remove('hidden');
+          return;
+        }
+
+        let isCorrect = false;
+        if (q.displayMode === 'final') {
+          isCorrect = values.final === q.answer;
+          inputs[0].classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+          inputs[0].disabled = true;
+        } else {
+          const result = q.validateSteps(values);
+          isCorrect = result.allCorrect;
+          inputs.forEach((inp) => {
+            const ok = result.fieldStatus[inp.dataset.field];
+            inp.classList.add(ok ? 'is-correct' : 'is-wrong');
+            inp.disabled = true;
+          });
+        }
+
+        session.answered = true;
+        const solutionHtml = `<div class="solution-steps">${q.solutionLines.join('<br>')}</div>`;
+
+        if (isCorrect) {
+          session.sessionStars++;
+          appState.totalStars++;
+          saveState();
+          updateHomeUI();
+          document.getElementById('session-stars-label').textContent = `Reeks: ${session.sessionStars} ⭐`;
+
+          feedbackBox.className = 'feedback-box success';
+          feedbackBox.innerHTML = `<span class="feedback-title">Super! +1 ⭐</span>${solutionHtml}`;
+        } else {
+          feedbackBox.className = 'feedback-box error';
+          feedbackBox.innerHTML = `<span class="feedback-title">Jammer, bekijk hier de juiste uitwerking:</span>${solutionHtml}`;
+        }
+
+        feedbackBox.classList.remove('hidden');
+        document.getElementById('btn-check-answer').classList.add('hidden');
+        const btnNext = document.getElementById('btn-next-question');
+        btnNext.textContent = session.currentIndex === 7 ? 'Bekijk mijn eindscore' : 'Volgende oefening →';
+        btnNext.classList.remove('hidden');
+      }
+
+      function goNextQuestion() {
+        if (session.currentIndex < 7) {
+          session.currentIndex++;
+          renderCurrentQuestion();
+        } else {
+          showSummary();
+        }
+      }
+
+      function showSummary() {
+        const stars = session.sessionStars;
+        let visual = '⭐';
+        let heading = 'Goed geoefend!';
+        if (stars === 8) {
+          visual = '⭐⭐⭐';
+          heading = 'Fantastisch! Alles foutloos!';
+        } else if (stars >= 5) {
+          visual = '⭐⭐';
+          heading = 'Knap gewerkt!';
+        }
+
+        document.getElementById('summary-stars-visual').textContent = visual;
+        document.getElementById('summary-heading').textContent = heading;
+        document.getElementById('summary-score-text').textContent =
+          `Je behaalde ${stars} op 8 sterren in deze reeks.`;
+
+        showView('summary');
+      }
+
+      // ==========================================
+      // EVENT LISTENERS
+      // ==========================================
+      elModeButtons.forEach((btn) => {
+        bindTap(btn, function () {
+          appState.selectedMode = btn.dataset.mode;
+          saveState();
+          updateHomeUI();
+        });
+      });
+
+      document.querySelectorAll('.module-btn').forEach((btn) => {
+        bindTap(btn, function () {
+          const modId = parseInt(btn.dataset.module, 10);
+          startModule(modId);
+        });
+      });
+
+      bindTap(document.getElementById('btn-reset-trigger'), function () {
+        elResetBox.classList.remove('hidden');
+      });
+
+      bindTap(document.getElementById('btn-reset-cancel'), function () {
+        elResetBox.classList.add('hidden');
+      });
+
+      bindTap(document.getElementById('btn-reset-confirm'), function () {
+        appState.totalStars = 0;
+        appState.usedSignatures = [];
+        saveState();
+        updateHomeUI();
+        elResetBox.classList.add('hidden');
+        if (!elViewExercise.classList.contains('hidden')) {
+          startModule(session.moduleId);
+        }
+      });
+
+      bindTap(document.getElementById('btn-back-home'), function () {
+        closeHelpModal();
+        updateHomeUI();
+        showView('home');
+      });
+
+      bindTap(document.getElementById('btn-open-help'), openHelpModal);
+      bindTap(document.getElementById('btn-close-help'), closeHelpModal);
+      bindTap(document.getElementById('btn-close-help-bottom'), closeHelpModal);
+
+      elHelpModal.addEventListener('click', function (e) {
+        if (e.target === elHelpModal) {
+          closeHelpModal();
+        }
+      });
+
+      document.querySelectorAll('.strat-btn').forEach((btn) => {
+        bindTap(btn, function () {
+          const stratId = parseInt(btn.dataset.strat, 10);
+          handleStrategySelection(stratId, btn);
+        });
+      });
+
+      bindTap(document.getElementById('btn-check-answer'), evaluateAnswer);
+      bindTap(document.getElementById('btn-next-question'), goNextQuestion);
+
+      bindTap(document.getElementById('btn-play-again'), function () {
+        startModule(session.moduleId);
+      });
+
+      bindTap(document.getElementById('btn-summary-home'), function () {
+        updateHomeUI();
+        showView('home');
+      });
+
+      // Expose core helpers globally for safety
+      window.RekenkrachtApp = {
+        startModule: startModule,
+        openHelpModal: openHelpModal,
+        closeHelpModal: closeHelpModal
+      };
+
+      // Initialize
+      loadState();
+      updateHomeUI();
+      showView('home');
+    })();
+  </script>
+</body>
+</html>
